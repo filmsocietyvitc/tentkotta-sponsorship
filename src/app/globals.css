@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --burgundy: #641e24;
+  --burgundy-deep: #461318;
+  --cream: #f1e4c8;
+  --cream-dark: #e5d3ad;
+  --mustard: #d5a441;
+  --forest: #344b3c;
+  --charcoal: #211e1a;
+  --charcoal-deep: #151310;
+  --orange: #c66a36;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--charcoal);
+  color: var(--charcoal);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom warm selection */
+::selection {
+  background-color: #d5a441;
+  color: #211e1a;
+}
+
+/* Subtle analog 35mm film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.14;
+  animation: grainShift 0.8s steps(2) infinite;
+}
+
+@keyframes grainShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1%, 1%);
+  }
+  50% {
+    transform: translate(1%, -0.5%);
+  }
+  75% {
+    transform: translate(-0.5%, -1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Subtle CRT / VHS scanlines for dark cinematic zones */
+.vhs-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(241, 228, 200, 0.03) 0px,
+    rgba(241, 228, 200, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Occasional subtle VHS tracking sweep */
+@keyframes vhsTracking {
+  0%,
+  88%,
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  91% {
+    opacity: 0.18;
+  }
+  96% {
+    transform: translateY(100vh);
+    opacity: 0.06;
+  }
+}
+
+.vhs-tracking-bar {
+  animation: vhsTracking 11s linear infinite;
+}
+
+/* Halftone print paper texture for vintage magazine cream sections */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(33, 30, 26, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(100, 30, 36, 0.025) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position:
+    0 0,
+    11px 11px;
+}
+
+/* Subtle warm darkroom vignette */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(21, 19, 16, 0.55) 85%,
+    rgba(21, 19, 16, 0.85) 100%
+  );
+}
+
+/* 35mm Film Sprocket Strip */
+.film-sprockets-x {
+  background-color: #151310;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    #f1e4c8 10px,
+    #f1e4c8 26px,
+    transparent 26px,
+    transparent 38px
+  );
+  background-size: 38px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Authentic perforated cinema ticket notches using CSS mask */
+.ticket-notches {
+  -webkit-mask-image:
+    radial-gradient(circle 11px at 0 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% 50%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 11px at 0 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% 50%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+.ticket-corners {
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle 9px at 100% 0, transparent 98%, #000 100%),
+    radial-gradient(circle 9px at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle 9px at 100% 100%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle 9px at 100% 0, transparent 98%, #000 100%),
+    radial-gradient(circle 9px at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle 9px at 100% 100%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* Magazine drop cap */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-rozha), Georgia, serif;
+  float: left;
+  font-size: 4.1rem;
+  line-height: 0.78;
+  padding-right: 0.48rem;
+  padding-top: 0.25rem;
+  color: #641e24;
+}
+
+/* Film frame horizontal scroll hide scrollbar smoothly */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee infinite animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Vintage portrait monochrome -> full colour hover */
+.portrait-vintage {
+  filter: grayscale(100%) sepia(28%) contrast(1.06) brightness(0.95);
+  transition:
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .portrait-vintage,
+.portrait-vintage:focus-visible {
+  filter: grayscale(0%) sepia(0%) contrast(1.02) brightness(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .vhs-tracking-bar,
+  .animate-marquee {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
